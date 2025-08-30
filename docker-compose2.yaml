@@ -1,0 +1,24 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    volumes:
+      - .:/app
+    ports:
+      - "8887:8888"
+    command: >
+     /bin/sh -c "
+      php public/server.php &
+      while true; do
+        inotifywait -e modify, create, delete -r /app/public &&
+        pkill -f 'php public/server.php';
+        php public/server.php &
+     done"
+    restart: unless-stopped
+    networks:
+      - swoole
+
+networks:
+  swoole:
+    driver: bridge

@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    volumes:
+      - .:/app
+    ports:
+      - "8887:8888"
+    command: "php public/server.php"
+    restart: unless-stopped
+    networks:
+      - swoole
+
+networks:
+  swoole:
+    driver: bridge
